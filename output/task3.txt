@@ -1,0 +1,17 @@
+=== 5 drop records added (top first) ===
+Student 105 | SENG211 | time: 1005
+Student 104 | CENG201 | time: 1004
+Student 103 | CENG325 | time: 1003
+Student 102 | CENG301 | time: 1002
+Student 101 | CENG201 | time: 1001
+
+=== Pop 2 records ===
+Popped: Student 105 | SENG211 | time: 1005
+Popped: Student 104 | CENG201 | time: 1004
+
+Peek: Student 103 | CENG325 | time: 1003
+
+=== Remaining stack ===
+Student 103 | CENG325 | time: 1003
+Student 102 | CENG301 | time: 1002
+Student 101 | CENG201 | time: 1001

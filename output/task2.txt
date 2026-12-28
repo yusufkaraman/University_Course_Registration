@@ -1,0 +1,21 @@
+=== 8 requests added ===
+Student 101 | CENG201 | time: 1001
+Student 102 | CENG301 | time: 1002
+Student 103 | CENG325 | time: 1003
+Student 104 | CENG201 | time: 1004
+Student 105 | SENG211 | time: 1005
+Student 106 | CENG301 | time: 1006
+Student 107 | CENG476 | time: 1007
+Student 108 | MAT224 | time: 1008
+
+=== Process 3 requests ===
+Processed: Student 101 | CENG201 | time: 1001
+Processed: Student 102 | CENG301 | time: 1002
+Processed: Student 103 | CENG325 | time: 1003
+
+=== Remaining queue, size: 5 ===
+Student 104 | CENG201 | time: 1004
+Student 105 | SENG211 | time: 1005
+Student 106 | CENG301 | time: 1006
+Student 107 | CENG476 | time: 1007
+Student 108 | MAT224 | time: 1008

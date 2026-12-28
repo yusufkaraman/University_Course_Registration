@@ -1,0 +1,44 @@
+=== Process 4 requests ===
+APPROVED: Mehmet Kaya -> CENG201
+APPROVED: Selin Aydin -> CENG301
+REJECTED: no student with id 999 (CENG325)
+APPROVED: Ahmet Yilmaz -> CENG201
+
+=== Final system state ===
+-- Students (Linked List) --
+[101] Ahmet Yilmaz | Computer Eng. | GPA: 3.12 | Credits: 60
+[102] Elif Demir | Software Eng. | GPA: 3.75 | Credits: 72
+[103] Mehmet Kaya | Electrical Eng. | GPA: 2.48 | Credits: 45
+[104] Zeynep Celik | Industrial Eng. | GPA: 3.4 | Credits: 66
+[105] Can Arslan | Computer Eng. | GPA: 2.95 | Credits: 54
+[106] Selin Aydin | Mathematics | GPA: 3.88 | Credits: 90
+[107] Burak Sahin | Physics | GPA: 2.1 | Credits: 30
+[108] Derya Koc | Software Eng. | GPA: 3.4 | Credits: 75
+[109] Emre Ozturk | Civil Eng. | GPA: 2.67 | Credits: 48
+[110] Ayse Polat | Computer Eng. | GPA: 3.55 | Credits: 81
+-- Waiting requests (Queue), size: 1 --
+Student 110 | SENG211 | time: 1005
+-- Dropped courses (Stack), newest first --
+Student 108 | SENG211 | time: 1007
+Student 104 | CENG325 | time: 1006
+
+=== Sorting ===
+-- Students sorted by GPA (Insertion Sort) --
+[106] Selin Aydin | Mathematics | GPA: 3.88 | Credits: 90
+[102] Elif Demir | Software Eng. | GPA: 3.75 | Credits: 72
+[110] Ayse Polat | Computer Eng. | GPA: 3.55 | Credits: 81
+[104] Zeynep Celik | Industrial Eng. | GPA: 3.4 | Credits: 66
+[108] Derya Koc | Software Eng. | GPA: 3.4 | Credits: 75
+[101] Ahmet Yilmaz | Computer Eng. | GPA: 3.12 | Credits: 60
+[105] Can Arslan | Computer Eng. | GPA: 2.95 | Credits: 54
+[109] Emre Ozturk | Civil Eng. | GPA: 2.67 | Credits: 48
+[103] Mehmet Kaya | Electrical Eng. | GPA: 2.48 | Credits: 45
+[107] Burak Sahin | Physics | GPA: 2.1 | Credits: 30
+
+=== Extra: undo the last drop ===
+UNDO: SENG211 of student 108 is back in the queue
+-- Waiting requests (Queue), size: 2 --
+Student 110 | SENG211 | time: 1005
+Student 108 | SENG211 | time: 1008
+-- Dropped courses (Stack), newest first --
+Student 104 | CENG325 | time: 1006

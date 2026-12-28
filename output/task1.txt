@@ -1,0 +1,18 @@
+=== 5 students added ===
+[101] Ahmet Yilmaz | Computer Eng. | GPA: 3.12 | Credits: 60
+[102] Elif Demir | Software Eng. | GPA: 3.75 | Credits: 72
+[103] Mehmet Kaya | Electrical Eng. | GPA: 2.48 | Credits: 45
+[104] Zeynep Celik | Industrial Eng. | GPA: 3.4 | Credits: 66
+[105] Can Arslan | Computer Eng. | GPA: 2.95 | Credits: 54
+
+=== Remove student 103 ===
+Removed: true
+
+=== Find student 104 ===
+[104] Zeynep Celik | Industrial Eng. | GPA: 3.4 | Credits: 66
+
+=== Final list ===
+[101] Ahmet Yilmaz | Computer Eng. | GPA: 3.12 | Credits: 60
+[102] Elif Demir | Software Eng. | GPA: 3.75 | Credits: 72
+[104] Zeynep Celik | Industrial Eng. | GPA: 3.4 | Credits: 66
+[105] Can Arslan | Computer Eng. | GPA: 2.95 | Credits: 54
