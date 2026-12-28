@@ -18,7 +18,7 @@ Yusuf Karaman - s240444408
 
 Kötü yanı da var: direkt 50. öğrenciye gidemeyiz, baştan yürümemiz gerekir. Her node ayrıca sonrakinin adresini tuttuğu için biraz fazla yer kaplar. Sistemde çok arama yapılsaydı hash table daha iyi olurdu.
 
-Testte 5 öğrenci ekledim, birini idsinden sildim, birini aradım ve son listeyi yazdırdım.
+Testte 5 öğrenci eklendi, biri idsinden silindi, biri arandı ve son liste yazdırıldı.
 
 ## Task 2: Ders Kayıt Sırası (Queue)
 
@@ -26,15 +26,15 @@ Testte 5 öğrenci ekledim, birini idsinden sildim, birini aradım ve son listey
 
 Ders kaydı adil olmalı, önce gelen önce işlem görmeli. Queue zaten böyle çalışır, FIFO yani First In First Out. Market kasasındaki sıra gibi düşünebiliriz. Yeni gelen istek sona yani reare eklenir, işlem baştan yani frontdan yapılır. Kimse kimsenin önüne geçemez.
 
-Testte 8 istek ekledim ve 3 tanesini işledim. İlk gelen 3 istek ilk çıktı. Kalan 5 istek de sırasını korudu.
+Testte 8 istek eklendi ve 3 tanesi işlendi. İlk gelen 3 istek ilk çıktı. Kalan 5 istek de sırasını korudu.
 
-Hem frontu hem reari tuttuğum için `enqueue` ve `dequeue` O(1). Sırayı gezmeye gerek yok. `size` da O(1), çünkü her eklemede sayıyı 1 arttırıyorum, her çıkarmada 1 azaltıyorum, yani tek tek saymıyorum. `printQueue` ise hepsini gezdiği için O(n). Dikkat ettiğim bir şey de şu: son istek de çıkınca reari null yapıyorum, yoksa rear çıkmış bir node'u göstermeye devam ederdi.
+Hem front hem rear tutulduğu için `enqueue` ve `dequeue` O(1). Sırayı gezmeye gerek yok. `size` da O(1), çünkü her eklemede sayı 1 artar, her çıkarmada 1 azalır, yani tek tek sayılmaz. `printQueue` ise hepsini gezdiği için O(n). Dikkat edilen bir şey de şu: son istek de çıkınca rear null yapılıyor, yoksa rear çıkmış bir node'u göstermeye devam ederdi.
 
 **Stack kullansaydık ne olurdu?**
 
 Stack LIFO çalışır, yani en son gelen ilk çıkar. O zaman en son başvuran öğrenci en önce kayıt olurdu. İlk dakikada başvuran öğrenci ise en altta kalırdı. Yeni istek geldikçe hep beklerdi, belki sıra ona hiç gelmezdi. Buna starvation deniyor.
 
-Kontenjanı az olan derslerde bu büyük sorun olurdu. Son gelenler yerleri kapardı, erken başvuran ise dersi dolu bulurdu. Benim testimde stack olsaydı en son gelen 3 istek önce işlenirdi, bu da adil olmazdı. Ayrıca öğrenci ne kadar bekleyeceğini de tahmin edemezdi.
+Kontenjanı az olan derslerde bu büyük sorun olurdu. Son gelenler yerleri kapardı, erken başvuran ise dersi dolu bulurdu. Bu testte stack olsaydı en son gelen 3 istek önce işlenirdi, bu da adil olmazdı. Ayrıca öğrenci ne kadar bekleyeceğini de tahmin edemezdi.
 
 ## Task 3: Ders Bırakma Kayıtları (Stack)
 
@@ -42,7 +42,7 @@ Kontenjanı az olan derslerde bu büyük sorun olurdu. Son gelenler yerleri kapa
 
 Bir öğrenci dersi yanlışlıkla droplarsa geri almak istediği şey genelde en son yaptığı işlemdir. Stack LIFO çalışır, yani Last In First Out. En son eklenen kayıt hep en üsttedir ve ona direkt ulaşırız. Bilgisayardaki Ctrl + Z de aynı mantık. Üst üste dizilmiş tabaklar gibi de düşünebiliriz, en son koyduğumuz tabağı ilk alırız.
 
-Testte 5 drop kaydı ekledim ve 2 kere pop yaptım. En son eklenen kayıt ilk çıktı, sonra ondan bir önceki çıktı. Yani ekleme sırasının tersi oldu. Sonra `peek` ile en üsttekine baktım, kayıt yerinde kaldı. `pop` ile `peek` arasındaki fark bu: pop çıkarır, peek sadece gösterir.
+Testte 5 drop kaydı eklendi ve 2 kere pop yapıldı. En son eklenen kayıt ilk çıktı, sonra ondan bir önceki çıktı. Yani ekleme sırasının tersi oldu. Sonra `peek` ile en üsttekine bakıldı, kayıt yerinde kaldı. `pop` ile `peek` arasındaki fark bu: pop çıkarır, peek sadece gösterir.
 
 Ekleme de çıkarma da sadece topdan yapılıyor. Bu yüzden `push`, `pop` ve `peek` O(1), listeyi gezmiyoruz. `printStack` topdan bottoma kadar gezdiği için O(n). Stack boşken pop ya da peek yaparsak hata vermez, null döner.
 
@@ -50,30 +50,30 @@ Ekleme de çıkarma da sadece topdan yapılıyor. Bu yüzden `push`, `pop` ve `p
 
 Queue en eski kaydı önce verirdi. Mesela öğrenci bir dakika önce dersi bıraktı ve geri istiyor. Sistem ona dönemin ilk bırakılan dersini verirdi, o da büyük ihtimalle başka bir öğrencinin dersi olurdu. En son kayda ulaşmak için önündeki bütün kayıtları çıkarmak gerekirdi. Bu O(n) olurdu ve kayıtların sırası da bozulurdu.
 
-Drop kayıtlarını geliş sırasıyla işlemek isteseydik queue doğru olurdu. Ama biz geri almak istiyoruz, o yüzden stack kullandım.
+Drop kayıtlarını geliş sırasıyla işlemek isteseydik queue doğru olurdu. Ama biz geri almak istiyoruz, o yüzden stack kullanıldı.
 
 ## Task 4: Hepsi Bir Arada (UniversitySystem)
 
 **Parçalar birlikte nasıl çalışıyor?**
 
-`UniversitySystem` classında bir öğrenci listesi, bir istek sırası, bir de drop stacki var. Bir isteği işlerken önce queue'dan sıradaki isteği alıyorum, sonra bu öğrenci listede var mı diye idsinden bakıyorum. Varsa APPROVED, yoksa REJECTED yazıyor. Testte 5 istek ekledim ve 4 tanesini işledim. Birinin idsi 999, böyle bir öğrenci yok, o yüzden reddedildi. Diğer 3 istek onaylandı, 1 istek de sırada kaldı.
+`UniversitySystem` classında bir öğrenci listesi, bir istek sırası, bir de drop stacki var. Bir isteği işlerken önce queue'dan sıradaki istek alınıyor, sonra bu öğrenci listede var mı diye idsinden bakılıyor. Varsa APPROVED, yoksa REJECTED yazıyor. Testte 5 istek eklendi ve 4 tanesi işlendi. Birinin idsi 999, böyle bir öğrenci yok, o yüzden reddedildi. Diğer 3 istek onaylandı, 1 istek de sırada kaldı.
 
-Öğrenci eklerken aynı id var mı diye de bakıyorum, çünkü id unique olmalı. Bu kontrol listeyi gezdiği için sistemde öğrenci eklemek O(n) oluyor.
+Öğrenci eklerken aynı id var mı diye de bakılıyor, çünkü id unique olmalı. Bu kontrol listeyi gezdiği için sistemde öğrenci eklemek O(n) oluyor.
 
-Ekstra özellik olarak `undoLastDrop` yazdım. Yanlışlıkla bırakılan son dersi stackten poplar ve yeni istek olarak queue'nun sonuna koyar. Öğrenci tekrar sıraya girdiği için kimsenin hakkı yenmez.
+Ekstra özellik olarak `undoLastDrop` yazıldı. Yanlışlıkla bırakılan son dersi stackten poplar ve yeni istek olarak queue'nun sonuna koyar. Öğrenci tekrar sıraya girdiği için kimsenin hakkı yenmez.
 
-**Neden insertion sort seçtim?**
+**Neden insertion sort seçildi?**
 
 Linked list ile iyi uyuşuyor. Elimizdeki iskambil kağıtlarını dizmek gibi, her öğrenciyi alıp doğru yere sokuyoruz. Arrayde araya eklemek için diğerlerini kaydırmak gerekir, linked listte sadece iki bağlantı değişir. Kodu kısa ve 10 öğrenci için fazlasıyla yeterli.
 
-Bir de stable, yani GPA'sı eşit olan öğrencilerin sırası değişmez. Testte GPA'sı 3.4 olan iki öğrenci var, listeye önce eklenen yine önde kaldı. Ayrıca yeni liste kurduğum için eski liste ve sırası kaybolmuyor.
+Bir de stable, yani GPA'sı eşit olan öğrencilerin sırası değişmez. Testte GPA'sı 3.4 olan iki öğrenci var, listeye önce eklenen yine önde kaldı. Ayrıca yeni liste kurulduğu için eski liste ve sırası kaybolmuyor.
 
 **Time complexity'si ne?**
 
-En kötü durum O(n²). Her öğrenci için yeni listede baştan yürüyoruz. Toplam karşılaştırma en fazla 1 + 2 + ... + (n-1), yani n(n-1)/2. 10 öğrenci için bu 45 eder. Benim kodumda en kötü durum, listenin zaten büyükten küçüğe dizili gelmesi, çünkü herkes sona kadar yürür. Ortalama durum da O(n²).
+En kötü durum O(n²). Her öğrenci için yeni listede baştan yürüyoruz. Toplam karşılaştırma en fazla 1 + 2 + ... + (n-1), yani n(n-1)/2. 10 öğrenci için bu 45 eder. Bu kodda en kötü durum, listenin zaten büyükten küçüğe dizili gelmesi, çünkü herkes sona kadar yürür. Ortalama durum da O(n²).
 
-En iyi durum O(n). Liste küçükten büyüğe gelirse her öğrenci direkt başa girer, yürümeye gerek kalmaz. Yeni liste kurduğum için ekstra yer de O(n).
+En iyi durum O(n). Liste küçükten büyüğe gelirse her öğrenci direkt başa girer, yürümeye gerek kalmaz. Yeni liste kurulduğu için ekstra yer de O(n).
 
-Bubble sort da seçebilirdim, onun da en kötü durumu O(n²). Ama bubble sort yan yana duranları tekrar tekrar karşılaştırıp yer değiştirir. Insertion sortta ise her öğrenci bir kere alınır ve direkt doğru yerine konur, linked list için bana daha mantıklı geldi. Öğrenci sayısı 2 katına çıkarsa iş yaklaşık 4 katına çıkar, küçük listede bu fark edilmez.
+Bubble sort da seçilebilirdi, onun da en kötü durumu O(n²). Ama bubble sort yan yana duranları tekrar tekrar karşılaştırıp yer değiştirir. Insertion sortta ise her öğrenci bir kere alınır ve direkt doğru yerine konur, linked list için bu daha mantıklı. Öğrenci sayısı 2 katına çıkarsa iş yaklaşık 4 katına çıkar, küçük listede bu fark edilmez.
 
-Binlerce öğrenci olsaydı merge sort seçerdim, çünkü o her durumda O(n log n).
+Binlerce öğrenci olsaydı merge sort seçilirdi, çünkü o her durumda O(n log n).
